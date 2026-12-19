@@ -1,682 +1,421 @@
-# 🤖 SupportSense AI
+<div align="center">
 
-### Intelligent Customer Support Intent Classification using Neural Networks
+<img src="public/favicon.png" alt="SupportSense AI logo" width="88" />
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20-orange?logo=tensorflow)](https://www.tensorflow.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.63-red?logo=streamlit)](https://streamlit.io/)
-[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange?logo=scikit-learn)](https://scikit-learn.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+# SupportSense AI
 
-SupportSense AI is an **NLP-based customer support intent classification system** that automatically analyzes customer queries and predicts the most relevant support intent.
+### Customer Support Intelligence • NLP • Neural Networks
 
-The project implements an end-to-end Natural Language Processing pipeline using **text preprocessing, tokenization, sequence padding, word embeddings, ANN, and LSTM models**.
+**An end-to-end customer support intent classification system with an interactive analytics workspace, a FastAPI inference service, and a trained TensorFlow model.**
 
-The best-performing model is saved and integrated into an interactive **Streamlit web application** for real-time intent classification. The React workspace and separate FastAPI server reuse the same archived model and Python inference steps. See [Workspace setup, API, and deployment](WORKSPACE.md) for both services.
+[![Live Workspace](https://img.shields.io/badge/Live_Workspace-Netlify-2563EB?style=for-the-badge&logo=netlify&logoColor=white)](https://supportsense-ai.netlify.app/)
+[![Streamlit Demo](https://img.shields.io/badge/Original_Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/)
 
----
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-## 🚀 Live Demo
+[Overview](#overview) · [Features](#features) · [Architecture](#system-architecture) · [Model performance](#model-performance) · [Quick start](#quick-start) · [API](#api-reference)
 
-🌐 **Try SupportSense AI:**
-
-https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/
-
-The application allows users to enter a customer support query and receive:
-
-- 🎯 Predicted customer support intent
-- 📊 Prediction confidence
-- 🤖 Real-time neural-network classification
+</div>
 
 ---
 
-## 📌 Project Overview
-
-Modern customer support systems receive thousands of natural-language queries every day.
-
-Manually categorizing these queries can be:
-
-- Time-consuming
-- Expensive
-- Difficult to scale
-- Prone to inconsistent classification
-
-**SupportSense AI** solves this problem by automatically classifying customer queries into predefined support intent categories.
-
-### Example
-
-**Customer Query:**
-
-
-Why was my card payment declined?
-
-
-**Model Output:**
-
-
-Predicted Intent: <predicted intent>
-Confidence: <confidence score>
-
-
-The actual prediction depends on the trained model.
-
----
-
-# 🧠 Machine Learning Pipeline
-
-
-Customer Query
-      │
-      ▼
-Text Preprocessing
-      │
-      ▼
-Tokenization
-      │
-      ▼
-Sequence Conversion
-      │
-      ▼
-Padding
-      │
-      ▼
-Word Embedding
-      │
-      ├───────────────┐
-      ▼               ▼
-     ANN             LSTM
-      │               │
-      └───────┬───────┘
-              ▼
-       Model Evaluation
-              │
-              ▼
-       Best Model Selection
-              │
-              ▼
-      Saved Model + Assets
-              │
-              ▼
-       Streamlit Application
-              │
-              ▼
-       Intent + Confidence
-
----
-
-# 📊 Dataset
-
-The project uses the **Bitext Customer Support dataset**.
-
-### Dataset Information
-
-| Property           | Value                             |
-| ------------------ | --------------------------------- |
-| Dataset            | Bitext Customer Support           |
-| Samples            | 26,872                            |
-| Input Column       | `instruction`                     |
-| Target Column      | `intent`                          |
-| Additional Columns | `category`, `response`            |
-| Task               | Multi-class Intent Classification |
-
-### Dataset Structure
-
-
-instruction
-category
-intent
-response
-
-
-The `instruction` column contains the customer's query, while the `intent` column is used as the classification target.
-
----
-
-# 🔧 Text Preprocessing
-
-The following preprocessing steps are applied:
-
-1. Convert text to lowercase
-2. Remove unnecessary characters
-3. Normalize whitespace
-4. Tokenize text
-5. Convert text into integer sequences
-6. Pad sequences to a fixed length
-7. Encode intent labels numerically
-
-### Example
-
-
-Original:
-Why was my card payment declined?
-
-After preprocessing:
-why was my card payment declined
-
-
----
-
-# 🔤 Tokenization
-
-TensorFlow/Keras `Tokenizer` is used to convert customer queries into numerical sequences.
-
-### Configuration
-
-
-MAX_WORDS = 10000
-MAX_LENGTH = 30
-An `<OOV>` token is used for words that are not present in the learned vocabulary.
-
----
-
-# 🧠 ANN Model
-
-The first neural network architecture uses an embedding layer followed by global average pooling and fully connected layers.
-
-### Architecture
-
-Input Sequence
-      │
-      ▼
-Embedding
-      │
-      ▼
-GlobalAveragePooling1D
-      │
-      ▼
-Dense(128, ReLU)
-      │
-      ▼
-Dropout(0.4)
-      │
-      ▼
-Dense(64, ReLU)
-      │
-      ▼
-Dropout(0.3)
-      │
-      ▼
-Softmax Output
-
-
-### Model Configuration
-
-
-Embedding(
-    input_dim=VOCAB_SIZE,
-    output_dim=128,
-    input_length=MAX_LENGTH
-)
-
-Dense(128, activation="relu")
-Dense(64, activation="relu")
-
-Dense(NUM_CLASSES, activation="softmax")
-
----
-
-# 🔄 LSTM Model
-
-An LSTM-based architecture was also implemented to capture sequential relationships between words.
-
-### Architecture
-
-
-Input Sequence
-      │
-      ▼
-Embedding
-      │
-      ▼
-LSTM(128)
-      │
-      ▼
-Dense(128, ReLU)
-      │
-      ▼
-Dropout(0.4)
-      │
-      ▼
-Dense(64, ReLU)
-      │
-      ▼
-Dropout(0.3)
-      │
-      ▼
-Softmax Output
-
-
----
-
-# ⚖️ Model Comparison
-
-Two neural network architectures were evaluated:
-
-| Model | Architecture                               | Result                |
-| ----- | ------------------------------------------ | --------------------- |
-| ANN   | Embedding + Global Average Pooling + Dense | Best performing model |
-| LSTM  | Embedding + LSTM + Dense                   | Compared against ANN  |
-
-The model-selection pipeline automatically compares the test accuracy of both models and selects the model with the highest performance.
-
-
-model_scores = {
-    "ANN": test_accuracy,
-    "LSTM": lstm_test_accuracy
-}
-
-best_model_name = max(
-    model_scores,
-    key=model_scores.get
-)
-
-
-The current experiment selected **ANN as the best-performing model**.
-
----
-
-# 💾 Saved Model Files
-
-The following files are used for deployment:
-
-SupportSense_best_model.keras
-SupportSense_tokenizer.pkl
-SupportSense_label_encoder.pkl
-SupportSense_config.pkl
-
-
-### File Description
-
-| File                             | Purpose                |
-| -------------------------------- | ---------------------- |
-| `SupportSense_best_model.keras`  | Trained neural network |
-| `SupportSense_tokenizer.pkl`     | Text tokenizer         |
-| `SupportSense_label_encoder.pkl` | Intent label encoder   |
-| `SupportSense_config.pkl`        | Model configuration    |
-
----
-
-# 🔮 Prediction Pipeline
-
-When a user enters a customer query, the application follows this pipeline:
-
-
-User Query
-    ↓
-Tokenizer
-    ↓
-Integer Sequence
-    ↓
-Padding
-    ↓
-Neural Network
-    ↓
-Softmax Probabilities
-    ↓
-Highest Probability Class
-    ↓
-Intent + Confidence
-
-
-### Example
-
-
-intent, confidence = predict_intent(
-    "Why was my card payment declined?"
-)
-
-print(intent)
-print(confidence)
-
-
----
-
-# 🖥️ Streamlit Application
-
-SupportSense AI includes an interactive Streamlit web interface.
-
-### Features
-
-* 🤖 AI-powered intent classification
-* 💬 Customer query input
-* 🎯 Predicted intent
-* 📊 Confidence score
-* 💡 Example queries
-* ⚡ Real-time prediction
-* 📱 Responsive interface
-
-### Application Flow
-
-Enter Customer Query
-        ↓
-Click "Predict Intent"
-        ↓
-Model Processes Query
-        ↓
-Intent Classification
-        ↓
-Display Prediction
-        ↓
-Display Confidence
-
-
----
-
-# 🛠️ Technology Stack
-
-## Programming
-
-* Python 3.11
-
-## Machine Learning
-
-* TensorFlow
-* Keras
-* Scikit-learn
-
-## Natural Language Processing
-
-* Text Preprocessing
-* Tokenization
-* Sequence Padding
-* Word Embeddings
-* Intent Classification
-
-## Neural Networks
-
-* Artificial Neural Network
-* LSTM
-
-## Data Processing
-
-* NumPy
-* Pandas
-
-## Deployment
-
-* Streamlit Community Cloud
-
-## Development Tools
-
-* Jupyter Notebook
-* VS Code
-* Git
-* GitHub
-
----
-
-# 📁 Project Structure
-
+## Overview
+
+Customer support teams receive large volumes of unstructured text. SupportSense AI demonstrates how supervised natural language processing can convert these messages into actionable support intent labels, helping reduce the manual effort required to categorize incoming requests.
+
+The project covers the full ML engineering lifecycle: dataset exploration, text preparation, neural-network training and comparison, model serialization, API integration, responsive frontend development, and deployment configuration.
+
+| **26,872** | **27** | **99.50%** | **2** |
+| :---: | :---: | :---: | :---: |
+| Reference dataset rows | Intent classes | ANN test accuracy¹ | Neural architectures compared |
+
+¹ Accuracy from the saved Bitext notebook experiment, not a production or cross-domain benchmark.
+
+## Live applications
+
+| Application | Description |
+| --- | --- |
+| [SupportSense AI Workspace](https://supportsense-ai.netlify.app/) | Main React dashboard, with model inspection, analytics, dataset exploration and an inference playground |
+| [Public landing page](https://supportsense-ai.netlify.app/home) | Project introduction |
+| [Original Streamlit demo](https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/) | Standalone Python-based intent classifier |
+
+> The Netlify frontend is hosted separately from the Python inference API. Live predictions and API-backed dataset features require a reachable, configured FastAPI service. The original Streamlit application loads the trained artifacts independently.
+
+## Features
+
+| Workspace module | Capabilities |
+| --- | --- |
+| [Overview](https://supportsense-ai.netlify.app/) | Model status, prediction summaries, confidence and activity metrics |
+| [AI Playground](https://supportsense-ai.netlify.app/playground) | Enter a query, run the trained model and inspect its predicted intent, confidence and inference time |
+| [Intent Analytics](https://supportsense-ai.netlify.app/analytics) | Intent distributions, confidence bands and trends from recorded predictions |
+| [Prediction History](https://supportsense-ai.netlify.app/history) | Review local prediction records and export them as CSV |
+| [Model Architecture](https://supportsense-ai.netlify.app/architecture) | Explore ANN and LSTM layer designs and loaded model metadata |
+| [Model Comparison](https://supportsense-ai.netlify.app/comparison) | Compare notebook accuracy, loss and training curves |
+| [Dataset Explorer](https://supportsense-ai.netlify.app/dataset) | Explore reference records, filter by category or intent and export CSV |
+| [API Documentation](https://supportsense-ai.netlify.app/api) | Inspect endpoints and integration information |
+| [Settings](https://supportsense-ai.netlify.app/settings) | Manage history recording and optional browser persistence |
+
+The workspace uses responsive layouts, animated transitions, interactive charts, and keyboard navigation. When the API is disconnected, it displays an explicit unavailable state rather than fabricating predictions.
+
+## System architecture
+
+~~~mermaid
+flowchart LR
+    U["Customer query"] --> W["React / TypeScript workspace"]
+    U --> S["Streamlit demo"]
+    W -->|"HTTPS / JSON"| API["FastAPI inference service"]
+    subgraph ML["Shared trained artifacts"]
+        T["Keras tokenizer"] --> P["Post-padding / truncation"]
+        P --> M["TensorFlow ANN"]
+        M --> D["Label encoder"]
+    end
+    API --> T
+    S --> T
+    D --> R["Intent + confidence"]
+    R --> API
+    R --> S
+    API --> W
+    DS[("Bitext dataset")] --> API
+    W --> H["Local history / analytics"]
+~~~
+
+The frontend does not train a model or call a generative AI service. Both inference implementations reuse the same serialized model, tokenizer, label encoder and configuration.
+
+## Dataset
+
+The project uses the [Bitext reference CSV](Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv), a customer support training dataset.
+
+| Property | Details |
+| --- | --- |
+| Samples | 26,872 |
+| Task | Multi-class text classification |
+| Classes | 27 customer support intents |
+| Input | `instruction` — natural-language query |
+| Target | `intent` — classification label |
+| Additional fields | `category`, `response`, `flags` |
+
+The reference response is available for dataset exploration; the trained classifier predicts an intent, not a generated customer-support response.
+
+## Machine learning pipeline
+
+~~~mermaid
+flowchart TD
+    A["Bitext instructions and intent labels"] --> B["Text preparation and label encoding"]
+    B --> C["Tokenization and sequence padding"]
+    C --> D["128-dimensional word embeddings"]
+    D --> E["ANN: global average pooling"]
+    D --> F["LSTM: 128-unit recurrent layer"]
+    E --> G["Evaluate accuracy and loss"]
+    F --> G
+    G --> H["Select ANN"]
+    H --> I["Serialize model and preprocessing artifacts"]
+    I --> J["FastAPI and Streamlit inference"]
+~~~
+
+### Model configuration
+
+| Component | Configuration |
+| --- | --- |
+| Tokenizer vocabulary cap | 10,000 |
+| Learned vocabulary | 2,067 tokens (2,068 embedding rows) |
+| Maximum sequence length | 30 tokens |
+| Padding / truncation | Post / post |
+| Embedding dimension | 128 |
+| Output | 27-class softmax |
+| Selected model | ANN |
+
+### ANN vs. LSTM
+
+| Layer | ANN — selected | LSTM — experimental |
+| --- | --- | --- |
+| Input | Token sequence | Token sequence |
+| Embedding | 128 dimensions | 128 dimensions |
+| Feature extraction | GlobalAveragePooling1D | LSTM (128 units) |
+| Dense layer | 128 units, ReLU | 128 units, ReLU |
+| Dropout | 0.4 | 0.4 |
+| Dense layer | 64 units, ReLU | 64 units, ReLU |
+| Dropout | 0.3 | 0.3 |
+| Classification | 27-unit softmax | 27-unit softmax |
+
+## Model performance
+
+Recorded results from the [training notebook](SupportSense_Neural_Network.ipynb), as presented in the workspace model comparison.
+
+| Metric | ANN | LSTM |
+| --- | ---: | ---: |
+| Training accuracy | 99.80% | 99.46% |
+| Validation accuracy | 99.40% | 98.67% |
+| **Test accuracy** | **99.50%** | **98.57%** |
+| Training loss | 0.0098 | 0.0271 |
+| Validation loss | 0.0211 | 0.0827 |
+| Test loss | 0.0160 | 0.0896 |
+
+The ANN was selected because it achieved higher test accuracy on the notebook's held-out Bitext split. Training uses early stopping and learning-rate reduction. Training and validation metrics reflect the final logged epoch.
+
+**Limitations:** These results measure the recorded dataset experiment, not performance on unknown customer domains. Softmax confidence is not a calibrated guarantee of correctness. The model can still return confident but incorrect labels for out-of-distribution inputs.
+
+### Saved inference assets
+
+| File | Purpose |
+| --- | --- |
+| `SupportSense_best_model.keras` | Trained ANN |
+| `SupportSense_tokenizer.pkl` | Original fitted text tokenizer |
+| `SupportSense_label_encoder.pkl` | Numerical-to-intent label mapping |
+| `SupportSense_config.pkl` | Saved sequence and model configuration |
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, React Router |
+| UI and analytics | Framer Motion, GSAP, Recharts, Lucide |
+| Data fetching and validation | TanStack Query, Zod |
+| Backend | Python 3.11, FastAPI, Uvicorn, Pydantic |
+| ML / NLP | TensorFlow 2.20, Keras, scikit-learn, NumPy, Pandas |
+| Alternative interface | Streamlit |
+| Testing | Pytest, Vitest, Playwright, TypeScript |
+| Deployment | Netlify frontend, Docker-compatible Python API, Streamlit Community Cloud |
+
+## Repository structure
+
+~~~text
 SupportSense/
-│
-├── app.py
-├── requirements.txt
+├── src/                          # React workspace
+│   ├── App.tsx                   # Routing and app shell
+│   ├── Overview.tsx              # Dashboard
+│   ├── Playground.tsx            # AI prediction interface
+│   ├── Activity.tsx              # Analytics and history
+│   ├── Dataset.tsx               # Dataset explorer
+│   ├── Project.tsx               # Architecture, comparison and landing
+│   ├── Developers.tsx            # API documentation and settings
+│   ├── data.ts                   # API client and data utilities
+│   └── workspace.tsx             # Workspace state
+├── backend/
+│   ├── main.py                   # FastAPI endpoints
+│   ├── config.py                 # Environment configuration
+│   ├── schemas.py                # Request / response validation
+│   ├── services/
+│   │   ├── inference.py          # TensorFlow inference
+│   │   └── dataset.py            # Dataset processing
+│   ├── tests/                    # Backend and parity tests
+│   ├── Dockerfile
+│   └── requirements.txt
+├── tests/e2e/                    # Playwright browser tests
+├── public/                       # Static assets
+├── app.py                        # Original Streamlit app
 ├── SupportSense_Neural_Network.ipynb
-│
 ├── SupportSense_best_model.keras
 ├── SupportSense_tokenizer.pkl
 ├── SupportSense_label_encoder.pkl
 ├── SupportSense_config.pkl
-│
 ├── Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv
-│
-├── .gitignore
+├── netlify.toml
+├── vercel.json
+├── package.json
+├── pnpm-lock.yaml
+├── requirements.txt
+├── WORKSPACE.md
+├── QA.md
 └── README.md
+~~~
 
+## Quick start
 
----
+### Prerequisites
 
-# ⚙️ Installation
+- Python 3.11
+- Node.js 22 and pnpm
+- Git
 
-## 1. Clone the Repository
+Clone the repository:
 
-```bash
+~~~bash
 git clone https://github.com/sovan2006/SupportSense.git
-```
-
-## 2. Navigate to the Project
-
-```bash
 cd SupportSense
-```
+~~~
 
-## 3. Create a Virtual Environment
+### 1. Run the FastAPI backend
 
-```bash
-python -m venv venv
-```
+From the repository root:
 
-### macOS / Linux
+~~~bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --reload
+~~~
 
-```bash
-source venv/bin/activate
-```
+For Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
-### Windows
+- API: http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+- Health check: http://localhost:8000/health
 
-```bash
-venv\Scripts\activate
-```
+### 2. Run the React workspace
 
-## 4. Install Dependencies
+Open a separate terminal at the repository root:
 
-```bash
-pip install -r requirements.txt
-```
+~~~bash
+cp .env.example .env.local
+pnpm install
+pnpm dev
+~~~
 
----
+Open http://localhost:5173 in your browser.
 
-# 📦 Requirements
+### 3. Alternatively, run the original Streamlit application
 
-```text
-streamlit==1.63.0
-tensorflow==2.20.0
-tf-keras==2.20.1
-scikit-learn
-numpy<2.2
-```
+Use a separate Python environment if desired:
 
----
-
-# ▶️ Run Locally
-
-Start the Streamlit application:
-
-```bash
+~~~bash
+python -m pip install -r requirements.txt
 streamlit run app.py
-```
+~~~
 
-The application will be available at:
+Open http://localhost:8501.
 
-```text
-http://localhost:8501
-```
+### Environment configuration
 
----
+| Variable | Default / behavior |
+| --- | --- |
+| `VITE_API_BASE_URL` | `http://localhost:8000` |
+| `SUPPORTSENSE_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` |
+| `SUPPORTSENSE_MAX_QUERY_LENGTH` | 2,000 characters (configurable up to 10,000) |
+| `SUPPORTSENSE_MAX_BATCH_SIZE` | 16 queries (configurable up to 64) |
 
-# ☁️ Deployment
+See [WORKSPACE.md](WORKSPACE.md) for the complete development and deployment guide.
 
-SupportSense AI is deployed using **Streamlit Community Cloud**.
+## API reference
 
-### Deployment Configuration
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/health` | Service readiness and request limits |
+| GET | `/api/v1/model/info` | Loaded model metadata and layers |
+| GET | `/api/v1/intents` | Actual model intent classes |
+| POST | `/api/v1/predict` | Single-query classification |
+| POST | `/api/v1/predict/batch` | Ordered batch classification |
+| GET | `/api/v1/dataset/summary` | Dataset counts and distributions |
+| GET | `/api/v1/dataset/samples` | Filtered, paginated dataset rows |
+| GET | `/api/v1/dataset/export` | CSV export |
 
-```text
-Repository:
-sovan2006/SupportSense
+### Example: classify a customer query
 
-Branch:
-master
+~~~bash
+curl -X POST http://localhost:8000/api/v1/predict \
+  -H "Content-Type: application/json" \
+  -d '{"query":"Why was my card payment declined?"}'
+~~~
 
-Entry Point:
-app.py
-```
+The API returns `intent`, `confidence` (0–1), `model`, `inference_time_ms`, and `input_token_count`. The documented parity test for this query returned `payment_issue` with approximately 98.77% confidence. Actual outputs depend on the model and input; confidence does not establish correctness.
 
-### Live Application
+Batch input uses the following format:
 
-[https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/](https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/)
+~~~json
+{
+  "queries": [
+    {"query": "Why was my card payment declined?"},
+    {"query": "How can I track my order?"}
+  ]
+}
+~~~
 
----
+## Deployment
 
-# 📈 Model Evaluation
+### Frontend — Netlify
 
-The project evaluates the models using:
+The included [netlify.toml](netlify.toml) configures:
 
-* Accuracy
-* Validation Loss
-* Test Loss
-* Prediction Confidence
+- Build command: `pnpm build`
+- Publish directory: `dist`
+- Node.js: 22
+- SPA redirects to `index.html`
 
-Training uses **EarlyStopping** to restore the best model weights:
+Set `VITE_API_BASE_URL` to the public HTTPS URL of your FastAPI service before building. Rebuild the frontend when this variable changes.
 
-```python
-EarlyStopping(
-    monitor="val_loss",
-    patience=3,
-    restore_best_weights=True
-)
-```
+### Backend — Docker / Python host
 
-A learning-rate scheduler is also used:
+Build from the repository root:
 
-```python
-ReduceLROnPlateau(
-    monitor="val_loss",
-    factor=0.5,
-    patience=2
-)
-```
+~~~bash
+docker build -f backend/Dockerfile -t supportsense-api .
+docker run --rm -p 8000:8000 \
+  -e SUPPORTSENSE_CORS_ORIGINS=https://supportsense-ai.netlify.app \
+  supportsense-api
+~~~
 
-These techniques help improve training stability and reduce unnecessary training.
+For a hosted service, expose HTTPS and configure the allowed frontend origins. Verify that `/health` returns `model_ready: true` before sending traffic. The Docker image includes the saved model and reference dataset.
 
----
+### Streamlit
 
-# 🎯 Key Highlights
+The independent Streamlit application uses `app.py` as its entry point and the root `requirements.txt`.
 
-### 🔹 End-to-End NLP Pipeline
+## Quality assurance
 
-Built a complete NLP pipeline from raw customer queries to real-time intent prediction.
+The repository's [QA evidence](QA.md) records:
 
-### 🔹 Neural Network Comparison
+| Verification | Recorded result |
+| --- | --- |
+| Backend and original Streamlit parity tests | 14 passed |
+| TypeScript, Vitest and production build | Passed; 4 Vitest tests |
+| Chromium end-to-end tests | 8 passed |
 
-Implemented and compared:
+Reproduce locally:
 
-```text
-ANN
-LSTM
-```
+~~~bash
+python -m pip install -r backend/requirements-test.txt
+# Optional: install root requirements for the Streamlit smoke test.
+TF_NUM_INTRAOP_THREADS=2 TF_NUM_INTEROP_THREADS=2 python -m pytest backend/tests -q -s
+pnpm verify
+pnpm exec playwright install chromium
+pnpm test:e2e
+~~~
 
-### 🔹 Model Serialization
+Recorded QA results are not a claim of independently verified hosted deployment, production load capacity, or formal accessibility conformance.
 
-Saved the trained model and preprocessing components separately for production inference.
+## Privacy and production considerations
 
-### 🔹 Real-Time Inference
+- By default, prediction history is held in memory for the current browser tab; raw query text is excluded.
+- Browser persistence and raw-query recording are separately opt-in settings.
+- The API processes queries in memory and does not log query bodies.
+- Load only trusted serialized pickle artifacts.
+- Before production use, add appropriate authentication, rate limits, monitoring and domain-specific evaluation. CORS is not access control.
 
-The deployed Streamlit application provides real-time predictions for customer queries.
+## Roadmap
 
-### 🔹 Production-Oriented Structure
+- [x] ANN and LSTM training and comparison
+- [x] Serialized model and Streamlit inference
+- [x] FastAPI single and batch prediction endpoints
+- [x] React workspace with analytics, history and dataset explorer
+- [x] Netlify frontend deployment configuration
+- [ ] Out-of-distribution and unknown-intent detection
+- [ ] Confidence calibration and explainability
+- [ ] Transformer-based experiments (BERT / RoBERTa)
+- [ ] Multilingual evaluation
+- [ ] Authentication and production model monitoring
 
-The project separates:
+## Author
 
-```text
-Model
-Tokenizer
-Label Encoder
-Configuration
-Application
-```
+**Sovan Barik** — B.Tech, Artificial Intelligence & Machine Learning
 
-making the trained model reusable outside the training notebook.
+AI/ML engineering, neural networks, NLP, API development and model deployment.
 
----
+[![GitHub](https://img.shields.io/badge/GitHub-sovan2006-181717?style=for-the-badge&logo=github)](https://github.com/sovan2006)
 
-# 🚀 Future Improvements
+## License
 
-Potential improvements include:
-
-* [ ] Bidirectional LSTM
-* [ ] GRU-based architecture
-* [ ] Transformer-based classification
-* [ ] BERT/RoBERTa fine-tuning
-* [ ] Confidence thresholding
-* [ ] Unknown-intent detection
-* [ ] Explainable AI
-* [ ] Prediction history
-* [ ] Chat-style customer support interface
-* [ ] REST API using FastAPI
-* [ ] Model monitoring
-* [ ] Intent analytics dashboard
-* [ ] Multilingual customer support
-
----
-
-# 🔐 Production Considerations
-
-For a production-grade system, the following architecture could be implemented:
-
-```text
-Authentication
-      ↓
-API Layer
-      ↓
-Model Inference
-      ↓
-Logging
-      ↓
-Monitoring
-      ↓
-Analytics
-```
-
-The current version focuses on demonstrating the complete **NLP classification, neural-network comparison, model serialization, and deployment pipeline**.
+The previous README described this project as MIT-licensed. A standalone license file is not currently present in the repository; confirm the applicable project and dataset terms before redistribution.
 
 ---
 
-# 👨‍💻 Author
+<div align="center">
 
-## Sovan Barik
+If you find SupportSense AI useful, consider giving the [repository](https://github.com/sovan2006/SupportSense) a ⭐.
 
-**B.Tech Artificial Intelligence & Machine Learning**
+**Built by Sovan Barik**
 
-### Skills Demonstrated
-
-```text
-Python
-Machine Learning
-Deep Learning
-NLP
-TensorFlow
-Keras
-Scikit-learn
-Streamlit
-Git
-GitHub
-Model Deployment
-```
-
----
-
-# 🌐 Project Links
-
-### 🚀 Live Demo
-
-[https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/](https://supportsense-knjrgwx8uvhzwuxbhr98xx.streamlit.app/)
-
-### 💻 GitHub Repository
-
-[https://github.com/sovan2006/SupportSense](https://github.com/sovan2006/SupportSense)
-
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
-
----
-
-# ⭐ Support
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
-
-```
-```
-
+</div>
