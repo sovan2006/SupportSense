@@ -12,7 +12,7 @@ SupportSense AI is an **NLP-based customer support intent classification system*
 
 The project implements an end-to-end Natural Language Processing pipeline using **text preprocessing, tokenization, sequence padding, word embeddings, ANN, and LSTM models**.
 
-The best-performing model is saved and integrated into an interactive **Streamlit web application** for real-time intent classification.
+The best-performing model is saved and integrated into an interactive **Streamlit web application** for real-time intent classification. The React workspace and separate FastAPI server reuse the same archived model and Python inference steps. See [Workspace setup, API, and deployment](WORKSPACE.md) for both services.
 
 ---
 
